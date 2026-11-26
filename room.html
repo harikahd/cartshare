@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shared cart | CartShare</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/room.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html"><span class="brand-mark"><i class="fa-solid fa-cart-shopping"></i></span><span>CartShare</span></a>
+      <nav class="nav-list">
+        <a class="nav-link" data-page="dashboard" href="dashboard.html"><i class="fa-solid fa-table-columns"></i><span>Dashboard</span></a>
+        <a class="nav-link" data-page="room" href="room.html"><i class="fa-solid fa-basket-shopping"></i><span>Shared cart</span></a>
+        <a class="nav-link" data-page="receipt" href="receipt.html"><i class="fa-solid fa-receipt"></i><span>Receipt</span></a>
+      </nav>
+      <div class="sidebar-footer"><div class="current-room-mini"><small>Active room</small><strong data-room-name>No active room</strong></div><button class="nav-link border-0 w-100 bg-transparent" data-action="logout"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Sign out</span></button></div>
+    </aside>
+    <header class="topbar"><div class="topbar-title"><button class="mobile-menu" data-action="menu" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button><div><h1>Shared cart</h1><small data-room-name>No active room</small></div></div><div class="profile-menu"><div class="profile-copy"><strong data-user-name>User</strong><small>CartShare member</small></div><div class="profile-avatar" data-user-avatar>U</div></div></header>
+    <main class="main-content">
+      <section id="roomEmpty" class="empty-state card-panel" hidden><div class="empty-icon"><i class="fa-solid fa-door-open"></i></div><h3>No active room</h3><p>Go to the dashboard to create or join a shopping room.</p><a class="btn-primary-custom text-decoration-none" href="dashboard.html">Open dashboard</a></section>
+      <div id="roomContent" hidden>
+        <div class="page-heading"><div><h2 id="roomTitle">Shopping room</h2><p>Room code: <b id="roomCodeText"></b> <button class="inline-copy" id="copyRoomCode" aria-label="Copy room code"><i class="fa-regular fa-copy"></i></button></p></div><div class="heading-actions"><button class="btn-secondary-custom" id="settingsButton"><i class="fa-solid fa-sliders"></i>Settings</button><button class="btn-primary-custom" id="addItemButton"><i class="fa-solid fa-plus"></i>Add item</button></div></div>
+        <section class="room-summary-grid">
+          <article class="summary-card"><span><i class="fa-solid fa-basket-shopping"></i></span><div><small>Unique items</small><strong id="uniqueItemCount">0</strong></div></article>
+          <article class="summary-card"><span><i class="fa-solid fa-layer-group"></i></span><div><small>Total quantity</small><strong id="totalQuantity">0</strong></div></article>
+          <article class="summary-card"><span><i class="fa-solid fa-indian-rupee-sign"></i></span><div><small>Cart total</small><strong id="cartTotal">₹0</strong></div></article>
+        </section>
+        <section class="room-layout">
+          <article class="card-panel cart-panel">
+            <div class="cart-toolbar"><div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input id="itemSearch" type="search" placeholder="Search items"></div><select id="categoryFilter" aria-label="Filter category"><option value="all">All categories</option><option>Groceries</option><option>Snacks</option><option>Beverages</option><option>Household</option><option>Personal Care</option><option>Other</option></select><select id="statusFilter" aria-label="Filter status"><option value="all">All status</option><option value="purchased">Purchased</option><option value="unpurchased">Unpurchased</option></select><select id="sortItems" aria-label="Sort items"><option value="recent">Recently added</option><option value="name">Name</option><option value="price-high">Price: high to low</option><option value="price-low">Price: low to high</option></select></div>
+            <div class="cart-list" id="cartList"></div>
+          </article>
+          <aside class="room-sidebar">
+            <article class="card-panel"><div class="card-header-custom"><h3>Delivery threshold</h3></div><div class="card-body-custom"><div class="mini-progress-head"><strong id="roomCartTotal">₹0</strong><span id="roomThreshold">of ₹1,000</span></div><div class="progress-track"><div class="progress-fill" id="roomProgress"></div></div><p class="threshold-message" id="roomThresholdMessage"></p></div></article>
+            <article class="card-panel members-card"><div class="card-header-custom"><h3>Room members</h3><span class="badge-soft" id="memberCount">0</span></div><div class="card-body-custom" id="memberList"></div></article>
+            <article class="card-panel activity-card"><div class="card-header-custom"><h3>Activity</h3></div><div class="card-body-custom" id="roomActivity"></div></article>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog class="app-modal item-modal" id="itemModal"><form id="itemForm"><div class="modal-head"><div><small id="itemModalEyebrow">Shared cart</small><h3 id="itemModalTitle">Add item</h3></div><button type="button" class="modal-close" data-close-item aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div><div class="modal-body"><div class="form-field"><label for="itemName">Item name</label><div class="input-wrap"><i class="fa-solid fa-basket-shopping"></i><input id="itemName" name="name" type="text" placeholder="e.g. Rice" required></div></div><div class="item-form-grid"><div class="form-field"><label for="itemQuantity">Quantity</label><div class="input-wrap"><i class="fa-solid fa-layer-group"></i><input id="itemQuantity" name="quantity" type="number" min="1" value="1" required></div></div><div class="form-field"><label for="itemPrice">Unit price</label><div class="input-wrap"><i class="fa-solid fa-indian-rupee-sign"></i><input id="itemPrice" name="price" type="number" min="0" step="0.01" placeholder="0.00" required></div></div></div><div class="form-field"><label for="itemCategory">Category</label><select id="itemCategory" class="form-control" name="category"><option>Groceries</option><option>Snacks</option><option>Beverages</option><option>Household</option><option>Personal Care</option><option>Other</option></select></div><div class="form-error" id="itemError"></div></div><div class="modal-foot"><button type="button" class="btn-secondary-custom" data-close-item>Cancel</button><button type="submit" class="btn-primary-custom" id="itemSubmit">Add item</button></div></form></dialog>
+  <dialog class="app-modal" id="settingsModal"><form id="settingsForm"><div class="modal-head"><div><small>Room configuration</small><h3>Room settings</h3></div><button type="button" class="modal-close" data-close-settings aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div><div class="modal-body"><div class="form-field"><label for="settingsName">Room name</label><input id="settingsName" class="form-control" name="name" type="text" required></div><div class="form-field"><label for="settingsThreshold">Free delivery threshold (₹)</label><input id="settingsThreshold" class="form-control" name="threshold" type="number" min="0" step="1" required></div><div class="settings-code"><span>Room code</span><strong id="settingsCode"></strong><button type="button" id="settingsCopy" aria-label="Copy room code"><i class="fa-regular fa-copy"></i></button></div><hr><button type="button" class="danger-link" id="clearCartButton"><i class="fa-solid fa-broom"></i>Clear cart</button><button type="button" class="danger-link" id="leaveRoomButton"><i class="fa-solid fa-right-from-bracket"></i>Leave room</button><button type="button" class="danger-link" id="resetAppButton"><i class="fa-solid fa-rotate-left"></i>Reset application data</button></div><div class="modal-foot"><button type="button" class="btn-secondary-custom" data-close-settings>Cancel</button><button type="submit" class="btn-primary-custom">Save settings</button></div></form></dialog>
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/collaboration.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/rooms.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/activity.js"></script>
+  <script src="js/room.js"></script>
+</body>
+</html>
